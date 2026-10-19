@@ -34,7 +34,7 @@ public class CommandManager {
             var number = currentCommand.getNumber();
             var label = currentCommand.getLabel();
 
-            var currentCommandDescription = number + " - " + label + "/n";
+            var currentCommandDescription = number + " - " + label + "\n";
 
             menuText.append(currentCommandDescription);
         }
