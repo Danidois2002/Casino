@@ -90,6 +90,11 @@ public class Main {
     private static int lireChoix() {
         String saisie = scanner.nextLine();
 
+        return convertirChoix(saisie);
+    }
+
+    // Renvoie le nombre tapé si la saisie est un nombre ; sinon renvoie -1 (aucun menu n'accepte -1).
+    static int convertirChoix(String saisie) {
         try {
             return Integer.parseInt(saisie);
         } catch (NumberFormatException erreur) {
