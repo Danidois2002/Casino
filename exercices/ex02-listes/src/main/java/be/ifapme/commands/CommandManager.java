@@ -13,14 +13,12 @@ public class CommandManager {
 
     /** Adds a command at the end of the list. */
     public void add(Command command) {
-        // TODO step 1
-        throw new UnsupportedOperationException("À implémenter : add");
+        commands.add(command);
     }
 
     /** How many commands are in the list? */
     public int count() {
-        // TODO step 1
-        throw new UnsupportedOperationException("À implémenter : count");
+        return commands.size();
     }
 
     /**
@@ -28,9 +26,21 @@ public class CommandManager {
      * Example: "1 - Dire bonjour\n2 - Lancer un dé\n"
      * Empty list -> "" (empty text).
      */
+
     public String menuText() {
-        // TODO step 2
-        throw new UnsupportedOperationException("À implémenter : menuText");
+        StringBuilder menuText = new StringBuilder();
+
+        for(Command currentCommand : commands) {
+            var number = currentCommand.getNumber();
+            var label = currentCommand.getLabel();
+
+            var currentCommandDescription = number + " - " + label + "/n";
+
+            menuText.append(currentCommandDescription);
+        }
+
+        return menuText.toString();
+
     }
 
     /**
@@ -38,8 +48,12 @@ public class CommandManager {
      * Tip: Command already has isNumber(...).
      */
     public Command findByInput(String input) {
-        // TODO step 3
-        throw new UnsupportedOperationException("À implémenter : findByInput");
+        for (Command command : commands) {
+            if (command.isNumber(input)){
+                return command;
+            }
+        }
+        return null;
     }
 
     /**
@@ -47,7 +61,13 @@ public class CommandManager {
      * Returns true if a command was removed, false if no command has this number.
      */
     public boolean remove(int number) {
-        // TODO step 4
-        throw new UnsupportedOperationException("À implémenter : remove");
+        Command command = findByInput(String.valueOf(number));
+
+        if (command == null) {
+            return false;
+        }
+
+        return commands.remove(command);
+
     }
 }
