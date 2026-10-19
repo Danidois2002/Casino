@@ -1,0 +1,60 @@
+================================================================================
+AT1 — Séance 2 — EXERCICE 2 : les listes (List / ArrayList)
+================================================================================
+
+Objectif : savoir ranger des objets dans une liste, les parcourir, en
+retrouver un, en supprimer un.
+
+La classe Command de l'exercice 1 est fournie, déjà terminée. Tu complètes
+CommandManager : un « gestionnaire » qui garde les commandes d'un menu dans
+une liste.
+
+--------------------------------------------------------------------------------
+MÉMO : les listes en Java
+--------------------------------------------------------------------------------
+Une liste, c'est une suite d'objets numérotés à partir de 0. Sa taille
+grandit toute seule quand on ajoute.
+
+  List<Command> commands = new ArrayList<>();   créer une liste vide
+  commands.add(c);                              ajouter à la fin
+  commands.size();                              nombre d'éléments
+  commands.get(0);                              le 1er élément (indice 0 !)
+  commands.get(commands.size() - 1);            le dernier
+  commands.remove(c);                           retirer cet objet
+  commands.isEmpty();                           la liste est-elle vide ?
+
+  Parcourir toute la liste (boucle « for-each ») :
+    for (Command c : commands) {
+        // c prend chaque élément, l'un après l'autre
+    }
+
+  Parcourir avec l'indice (quand on a besoin de la position) :
+    for (int i = 0; i < commands.size(); i++) {
+        Command c = commands.get(i);
+    }
+
+  <Command> = le type des éléments. Une List<Command> ne peut contenir que
+  des Command : Java refuse le reste à la compilation.
+
+--------------------------------------------------------------------------------
+TRAVAIL : 4 étapes, une à la fois
+--------------------------------------------------------------------------------
+Les tests sont rangés par étape (CommandManagerTest > Étape 1, Étape 2…).
+Lance-les tous : tout est rouge. Puis, étape par étape, rends-les verts.
+
+  Étape 1  add() et count()
+  Étape 2  menuText() : une ligne par commande, "numéro - libellé", et un
+           retour à la ligne "\n" à la fin de CHAQUE ligne.
+           Astuce : une variable String text = ""; puis text = text + ...
+  Étape 3  findByInput() : parcours la liste et utilise isNumber().
+           Si tu as tout parcouru sans trouver : return null;
+  Étape 4  remove() : retrouve la commande avec ce numéro, puis retire-la.
+           ⚠ Ne retire pas un élément PENDANT une boucle for-each sur la
+           même liste (ConcurrentModificationException) : trouve d'abord,
+           retire ensuite.
+
+Objectif : 8 tests verts.
+
+Commit après chaque étape verte, par exemple :
+  feat(commands): ajoute et compte les commandes
+  feat(commands): affiche le texte du menu
