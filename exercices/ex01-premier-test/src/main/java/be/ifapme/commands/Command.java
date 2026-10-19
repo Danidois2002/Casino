@@ -27,7 +27,13 @@ public class Command {
      * Example for command 1: "1" -> true, "2" -> false, "abc" -> false.
      */
     public boolean isNumber(String input) {
-        // TODO exercise 1: replace this line with your code
-        throw new UnsupportedOperationException("À implémenter : isNumber");
+        if (input == null) {
+            return false;
+        }
+
+        String saisie = input.trim();
+        String numero = String.valueOf(number);
+
+        return saisie.equals(numero);
     }
 }
