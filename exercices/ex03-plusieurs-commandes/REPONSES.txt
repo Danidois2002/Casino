@@ -1,0 +1,23 @@
+EXERCICE 3 — MES RÉPONSES
+=========================
+
+TÂCHE A (ajouter « Pile ou face ») : fichiers créés / méthodes modifiées
+  -
+  -
+  -
+  Nombre total d'endroits touchés : ...
+  Nombre de lignes copiées-collées depuis une autre commande : environ ...
+
+TÂCHE B (ajouter help() partout) : endroits modifiés
+  -
+  -
+  Nombre total d'endroits touchés : ...
+
+QUESTIONS
+1. Si le menu avait 20 commandes, combien d'endroits faudrait-il modifier
+   pour la tâche B ?
+
+2. Si on oublie d'ajouter la nouvelle commande dans menuText() du
+   gestionnaire, que se passe-t-il ? Java nous prévient-il ?
+
+3. Quelles lignes sont identiques dans toutes les commandes ?

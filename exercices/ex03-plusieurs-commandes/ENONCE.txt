@@ -1,0 +1,61 @@
+================================================================================
+AT1 — Séance 2 — EXERCICE 3 : plusieurs sortes de commandes… sans OO
+================================================================================
+
+Objectif : faire évoluer un code qui marche, mais qui est mal construit,
+et mesurer à quel point c'est pénible.
+
+Ce projet est fourni COMPLET et il fonctionne : 7 tests verts.
+Il contient 3 commandes, chacune dans sa propre classe :
+  HelloCommand   1 - Dire bonjour        → « Bonjour ! »
+  DiceCommand    2 - Lancer un dé        → « Vous avez fait 4 »
+  CountCommand   3 - Compter jusqu'à 5   → « 1 2 3 4 5 »
+et un CommandManager qui les garde dans une liste.
+
+--------------------------------------------------------------------------------
+1. Découvrir le projet (10 min)
+--------------------------------------------------------------------------------
+- Lance tous les tests : clic droit sur src/test/java > Run 'All Tests'.
+  Tout est vert (2 fichiers de tests sont en commentaire : c'est normal,
+  ils servent plus bas).
+- Lance Main.java (▶) et joue avec le menu.
+- Ouvre les 3 classes de commandes côte à côte. Qu'est-ce qui est
+  identique ? Qu'est-ce qui change vraiment d'une classe à l'autre ?
+- Ouvre CommandManager : la liste est une List<Object>, et chaque méthode
+  teste « instanceof » pour savoir quelle sorte de commande elle a en main.
+  Pourquoi ? Parce que les 3 classes n'ont rien en commun pour Java : le
+  seul type qui peut toutes les contenir, c'est Object, et un Object ne
+  connaît pas commandToString() ni execute().
+
+  « if (command instanceof HelloCommand hello) » veut dire :
+  « si command est une HelloCommand, appelle-la hello et utilise-la ».
+
+--------------------------------------------------------------------------------
+2. TÂCHE A : ajouter une 4e commande « Pile ou face »
+--------------------------------------------------------------------------------
+  CoinCommand   4 - Pile ou face   → « Pile » ou « Face » (au hasard)
+
+- Crée la classe CoinCommand (inspire-toi des autres classes).
+- Fais en sorte que le gestionnaire l'affiche et l'exécute.
+- Ajoute-la dans Main.
+- Décommente CoinCommandTest.java et rends-le vert.
+  (Un hasard sur 2 : random.nextBoolean() renvoie true ou false.)
+
+→ Note dans REPONSES.txt CHAQUE endroit que tu as dû créer ou modifier.
+
+--------------------------------------------------------------------------------
+3. TÂCHE B : une aide pour chaque commande
+--------------------------------------------------------------------------------
+Toutes les commandes doivent avoir une méthode help() qui renvoie :
+  "Tapez 1 pour : Dire bonjour"      (avec leur numéro et leur libellé)
+
+- Ajoute help() à TOUTES les commandes (les 4).
+- Décommente HelpTest.java et rends-le vert.
+
+→ Note aussi dans REPONSES.txt chaque endroit modifié.
+
+--------------------------------------------------------------------------------
+4. Bilan
+--------------------------------------------------------------------------------
+Réponds aux questions de REPONSES.txt. Garde ce fichier : tu compareras
+avec l'exercice 4.
