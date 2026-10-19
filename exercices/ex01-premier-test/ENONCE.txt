@@ -1,0 +1,61 @@
+================================================================================
+AT1 — Séance 2 — EXERCICE 1 : ton premier test unitaire
+================================================================================
+
+Objectif : comprendre ce qu'est un test unitaire, et passer du ROUGE au VERT.
+
+Un test unitaire, c'est un petit programme qui vérifie automatiquement qu'une
+méthode fait ce qu'on attend. On le lance en un clic, autant de fois qu'on
+veut. Si quelqu'un casse la méthode plus tard, le test le dit tout de suite.
+
+--------------------------------------------------------------------------------
+1. Ouvrir le projet
+--------------------------------------------------------------------------------
+IntelliJ : File > Open… > choisir le dossier ex01-premier-test (celui qui
+contient pom.xml). Attendre que Maven ait fini de charger (barre en bas).
+
+Le projet contient :
+  src/main/java/.../Command.java       le code (une commande de menu)
+  src/test/java/.../CommandTest.java   les tests de ce code
+
+--------------------------------------------------------------------------------
+2. Lancer les tests : ils sont ROUGES
+--------------------------------------------------------------------------------
+Clic droit sur CommandTest.java > Run 'CommandTest'.
+
+Tous les tests échouent. C'est NORMAL : la méthode isNumber() n'est pas
+encore écrite (elle lance une exception « À implémenter »).
+
+→ Rouge = « le code ne fait pas encore ce qu'on attend ».
+
+--------------------------------------------------------------------------------
+3. Lire les tests
+--------------------------------------------------------------------------------
+Ouvre CommandTest.java. Chaque test a 3 étapes (AAA) :
+  Arrange  on prépare : new Command(1, "Dire bonjour")
+  Act      on appelle la méthode : command.isNumber("1")
+  Assert   on vérifie le résultat : assertTrue(...) ou assertFalse(...)
+
+Les tests SONT la description de ce que doit faire isNumber(). Lis-les tous
+avant d'écrire la moindre ligne : que doit-il se passer avec "  1 " ? avec
+"abc" ? avec null ?
+
+--------------------------------------------------------------------------------
+4. Écrire isNumber() et passer au VERT
+--------------------------------------------------------------------------------
+Dans Command.java, remplace la ligne « throw new … » par ton code.
+Relance les tests après chaque essai. Objectif : 7 tests verts.
+
+Coups de pouce (un à la fois, seulement si tu bloques) :
+  - String.valueOf(number) transforme le nombre 1 en texte "1".
+  - texte.trim() enlève les espaces au début et à la fin.
+  - Pour comparer deux String : a.equals(b), JAMAIS a == b.
+  - Avec null, appeler input.trim() fait planter : teste d'abord
+    input == null.
+
+--------------------------------------------------------------------------------
+5. Pour aller plus loin
+--------------------------------------------------------------------------------
+- Casse volontairement ta méthode (par ex. enlève le trim()) et relance :
+  quel test devient rouge ? C'est exactement à ça que servent les tests.
+- Commit : feat(commands): implémente isNumber
