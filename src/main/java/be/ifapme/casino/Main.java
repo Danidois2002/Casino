@@ -30,6 +30,7 @@ public class Main {
                 }
                 case 2 -> {
                     System.out.println("Vous avez choisi : Créer un compte");
+                    System.out.println("Bientôt disponible");
                     System.out.println("Appuyer sur Entrée pour continuer");
                     scanner.nextLine();
                 }
@@ -60,16 +61,19 @@ public class Main {
             switch (choix) {
                 case 1 -> {
                     System.out.println("Vous avez choisi : Gagner de l'argent");
+                    System.out.println("Bientôt disponible");
                     System.out.println("Appuyer sur Entrée pour continuer");
                     scanner.nextLine();
                 }
                 case 2 -> {
                     System.out.println("Vous avez choisi : Jouer au Blackjack");
+                    System.out.println("Bientôt disponible");
                     System.out.println("Appuyer sur Entrée pour continuer");
                     scanner.nextLine();
                 }
                 case 3 -> {
                     System.out.println("Vous avez choisi : Voir mon argent");
+                    System.out.println("Bientôt disponible");
                     System.out.println("Appuyer sur Entrée pour continuer");
                     scanner.nextLine();
                 }
