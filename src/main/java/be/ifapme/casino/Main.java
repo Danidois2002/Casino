@@ -36,6 +36,9 @@ public class Main {
                 case 3 -> {
                     System.out.println("Au revoir !");
                 }
+                default -> {
+                    System.out.println("Choix invalide : entrez un nombre de 1 à 3.");
+                }
             }
         }
     }
@@ -73,6 +76,9 @@ public class Main {
                 case 4 -> {
                     System.out.println("Déconnexion...");
                 }
+                default -> {
+                    System.out.println("Choix invalide : entrez un nombre de 1 à 4.");
+                }
             }
         }
     }
@@ -80,7 +86,12 @@ public class Main {
     // méthode pour lire le choix du user
     private static int lireChoix() {
         String saisie = scanner.nextLine();
-        return Integer.parseInt(saisie);
+
+        try {
+            return Integer.parseInt(saisie);
+        } catch (NumberFormatException erreur) {
+            return -1;
+        }
     }
 
 }
