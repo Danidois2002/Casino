@@ -1,0 +1,74 @@
+================================================================================
+AT1 — Séance 2 — EXERCICE 4 : la même chose, avec une classe abstraite
+================================================================================
+                    ★ EXERCICE À MONTRER AU FORMATEUR ★
+
+Objectif : refaire EXACTEMENT les tâches de l'exercice 3 sur un code
+construit en orienté objet, et constater la différence.
+
+Ce projet fait la même chose que l'exercice 3 (mêmes tests, même Main),
+mais il est construit autrement :
+
+  Command (classe ABSTRAITE)  : numéro, libellé, getNumber(), getLabel(),
+                                isNumber(), commandToString()   → écrits 1 fois
+                                execute()  → abstraite : pas de code ici
+      ▲ extends
+      ├── HelloCommand   : seulement son constructeur et son execute()
+      ├── DiceCommand    : idem
+      └── CountCommand   : idem
+
+  CommandManager : une List<Command>, plus aucun instanceof.
+
+--------------------------------------------------------------------------------
+1. Découvrir le projet (10 min)
+--------------------------------------------------------------------------------
+- Lance les tests : tout est vert. Lance Main : même comportement qu'avant.
+- Ouvre Command.java, puis HelloCommand.java. Où sont passés getNumber(),
+  isNumber(), commandToString() ? HelloCommand les a quand même : elle en
+  HÉRITE grâce à « extends Command ».
+- super(number, "Dire bonjour") : le constructeur de l'enfant appelle celui
+  du parent pour remplir le numéro et le libellé.
+- @Override : « je fournis ma propre version de cette méthode du parent ».
+- Ouvre CommandManager et compare avec celui de l'exercice 3.
+  command.execute() appelle tout seul la bonne version (celle de Hello, de
+  Dice…) selon l'objet réellement dans la liste : c'est le POLYMORPHISME.
+
+--------------------------------------------------------------------------------
+2. TÂCHE A : ajouter « Pile ou face » (la même qu'à l'exercice 3)
+--------------------------------------------------------------------------------
+  CoinCommand   4 - Pile ou face   → « Pile » ou « Face »
+
+- Crée CoinCommand, ajoute-la dans Main.
+- Décommente CoinCommandTest.java et rends-le vert.
+→ Note dans REPONSES.txt chaque endroit créé ou modifié.
+
+--------------------------------------------------------------------------------
+3. TÂCHE B : help() pour toutes les commandes (la même qu'à l'exercice 3)
+--------------------------------------------------------------------------------
+  "Tapez 1 pour : Dire bonjour"
+- Décommente HelpTest.java et rends-le vert.
+→ Note dans REPONSES.txt chaque endroit modifié.
+
+--------------------------------------------------------------------------------
+4. Deux expériences (2 min chacune)
+--------------------------------------------------------------------------------
+- Dans Main, écris : new Command(5, "Test");   Que dit Java ? Pourquoi ?
+  (Puis efface la ligne.)
+- Dans CoinCommand, mets la méthode execute() en commentaire. Que dit Java ?
+  Compare avec la question 2 de l'exercice 3. (Puis remets-la.)
+
+--------------------------------------------------------------------------------
+5. À MONTRER AU FORMATEUR
+--------------------------------------------------------------------------------
+  ✔ tous les tests verts (CoinCommandTest et HelpTest compris) ;
+  ✔ ta classe CoinCommand ;
+  ✔ ton REPONSES.txt complété (exercice 3 ET exercice 4) ;
+  ✔ sois prêt à expliquer avec tes mots : pourquoi Command est abstraite,
+    et pourquoi le gestionnaire n'a plus besoin d'instanceof.
+
+--------------------------------------------------------------------------------
+6. Et ton projet casino ?
+--------------------------------------------------------------------------------
+Un menu du casino, c'est une liste d'entrées : chacune a un numéro, un
+libellé et fait quelque chose quand on la choisit… Ça ne te rappelle rien ?
+Voir la partie 2 de l'énoncé du projet.

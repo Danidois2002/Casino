@@ -1,0 +1,22 @@
+EXERCICE 4 — MES RÉPONSES
+=========================
+
+TÂCHE A (ajouter « Pile ou face ») : fichiers créés / méthodes modifiées
+  -
+  -
+  Nombre total d'endroits touchés : ...   (exercice 3 : ...)
+  Nombre de lignes dans CoinCommand : ...  (exercice 3 : ...)
+
+TÂCHE B (help() partout) : endroits modifiés
+  -
+  Nombre total d'endroits touchés : ...   (exercice 3 : ...)
+
+EXPÉRIENCES
+1. new Command(5, "Test") : Java dit…
+   Pourquoi ?
+
+2. CoinCommand sans execute() : Java dit…
+   Différence avec l'exercice 3 (commande oubliée dans menuText) :
+
+EN UNE PHRASE
+- Une classe abstraite, ça sert à…
