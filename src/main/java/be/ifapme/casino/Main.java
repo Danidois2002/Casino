@@ -26,7 +26,7 @@ public class Main {
 
             switch (choix) {
                 case 1 -> {
-                    System.out.println("Vous avez choisi : Se connecter");
+                    menuJoueur();
                 }
                 case 2 -> {
                     System.out.println("Vous avez choisi : Créer un compte");
@@ -35,6 +35,43 @@ public class Main {
                 }
                 case 3 -> {
                     System.out.println("Au revoir !");
+                }
+            }
+        }
+    }
+
+    // Affiche le menu du joueur et gère les choix jusqu'à la déconnexion
+    private static void menuJoueur() {
+        int choix = 0;
+
+        while (choix != 4) {
+            System.out.println("===== MENU DU JOUEUR =====");
+            System.out.println("1 - Gagner de l'argent");
+            System.out.println("2 - Jouer au Blackjack");
+            System.out.println("3 - Voir mon argent");
+            System.out.println("4 - Se déconnecter");
+            System.out.print("Votre choix : ");
+
+            choix = lireChoix();
+
+            switch (choix) {
+                case 1 -> {
+                    System.out.println("Vous avez choisi : Gagner de l'argent");
+                    System.out.println("Appuyer sur Entrée pour continuer");
+                    scanner.nextLine();
+                }
+                case 2 -> {
+                    System.out.println("Vous avez choisi : Jouer au Blackjack");
+                    System.out.println("Appuyer sur Entrée pour continuer");
+                    scanner.nextLine();
+                }
+                case 3 -> {
+                    System.out.println("Vous avez choisi : Voir mon argent");
+                    System.out.println("Appuyer sur Entrée pour continuer");
+                    scanner.nextLine();
+                }
+                case 4 -> {
+                    System.out.println("Déconnexion...");
                 }
             }
         }
