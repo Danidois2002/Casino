@@ -1,5 +1,4 @@
 package be.ifapme.casino;
-
 import java.util.Scanner;
 
 public class Main {
@@ -97,5 +96,4 @@ public class Main {
             return -1;
         }
     }
-
 }
