@@ -1,0 +1,81 @@
+================================================================================
+AT1 — Les bases — BLOC 2 : le COMPTEUR
+================================================================================
+
+Objectif : reconnaître et écrire le schéma « compteur », celui qu'on utilise
+pour savoir COMBIEN d'éléments d'une liste vérifient une condition.
+
+--------------------------------------------------------------------------------
+LE SCHÉMA
+--------------------------------------------------------------------------------
+  int count = 0;                       1. avant la boucle : toujours 0
+  for (<type> element : liste) {
+      if (<condition>) {               2. dans la boucle : le test...
+          count++;                        ... et +1 (pas + element !)
+      }
+  }
+  return count;                        3. après la boucle
+
+Les 2 questions à se poser AVANT d'écrire :
+  1. Qu'est-ce que je compte ?               (des jetons ? des joueurs ?)
+  2. À quoi je reconnais un élément à compter ?  → c'est la condition du if.
+
+Compteur ou accumulateur ?
+  « combien de ... ? »         → compteur      count++
+  « combien en tout ? total ? » → accumulateur  total = total + element
+
+Où se cache-t-il ? « combien de », « le nombre de », « est-ce qu'il y en a
+plus de... », un pourcentage (compter d'abord, calculer après).
+
+LiveDemo.java = l'exemple résolu au tableau par le formateur. N'y touche pas
+pendant la démo : regarde, puis tu pourras le refaire.
+
+--------------------------------------------------------------------------------
+PARTIE A — PRÉDIRE (5 min, sans ordinateur)
+--------------------------------------------------------------------------------
+Ouvre Predict.java. NE LE LANCE PAS.
+  1. Pour chaque bout de code (1 à 4), écris dans REPONSES.txt ce qui sera
+     affiché.
+  2. Réponds aux 2 questions de REPONSES.txt.
+  3. Ensuite seulement, lance Predict et compare.
+
+--------------------------------------------------------------------------------
+PARTIE B — COMPLÉTER (10 min)
+--------------------------------------------------------------------------------
+Ouvre Complete.java. Lance CompleteTest : tout est rouge.
+
+  B1  countChips     : remplace false par la bonne condition.
+  B2  countWins      : le test est rouge. Lis le nom du test, puis la ligne
+                       avec le TODO. Compteur ou accumulateur ?
+  B3  countRedCards  : voici les 7 lignes de la solution, dans le désordre.
+                       Remets-les dans l'ordre :
+
+        }
+        count++;
+        return count;
+        for (String suit : suits) {
+        int count = 0;
+        if (suit.equals("Coeur") || suit.equals("Carreau")) {
+        }
+
+Objectif : 6 tests verts dans CompleteTest.
+
+--------------------------------------------------------------------------------
+PARTIE C — ÉCRIRE (10 à 15 min)
+--------------------------------------------------------------------------------
+Ouvre Write.java. Pour CHAQUE méthode :
+  1. réponds aux 2 questions du schéma ;
+  2. écris les étapes en commentaires, en français, dans la méthode ;
+  3. traduis chaque commentaire en une ou deux lignes de Java ;
+  4. lance WriteTest.
+
+  C1  countBroke        : la condition est « 0 ou moins ».
+  C2  countLongPseudos  : la condition utilise le paramètre minLength.
+  C3  countAces         : la condition utilise startsWith.
+  C4  winPercentage     : compte d'abord ; le calcul se fait APRÈS la boucle.
+                          Pense au cas « aucune partie » (division par 0 !).
+
+Objectif : 8 tests verts dans WriteTest.
+
+Commit à la fin de chaque partie, par exemple :
+  feat(bases): complète les compteurs de la partie B

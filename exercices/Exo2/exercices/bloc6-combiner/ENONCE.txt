@@ -1,0 +1,64 @@
+================================================================================
+AT1 — Les bases — BLOC 6 ★ : COMBINER les schémas
+================================================================================
+
+Objectif : face à un problème, RECONNAÎTRE les schémas dont il a besoin, les
+mettre dans le bon ordre, puis les écrire. Cette fois, personne ne te dit
+lequel utiliser : c'est ça, décomposer un problème.
+
+--------------------------------------------------------------------------------
+TES 5 SCHÉMAS (rappel)
+--------------------------------------------------------------------------------
+  ACCUMULATEUR  un résultat construit avec TOUS les éléments
+                (total, somme, solde, texte)        total = total + element
+  COMPTEUR      combien vérifient une condition     if (...) count++
+  RECHERCHE     trouver / est-ce qu'il y a          if (...) return element
+                                                    + « pas trouvé » APRÈS
+  MAXIMUM/MIN   le plus grand, le meilleur, le pire best = premier élément
+                                                    if (element > best) ...
+  FILTRE        seulement ceux qui...               if (...) kept.add(element)
+
+LA MÉTHODE pour un problème inconnu :
+  1. Souligne les mots de l'énoncé qui trahissent un schéma
+     (« moyenne » = une somme ET un nombre ; « parmi ceux qui » = un filtre...).
+  2. Écris la liste des schémas, DANS L'ORDRE où il faut les faire.
+     Question : ai-je besoin d'un résultat AVANT de pouvoir faire le reste ?
+     → si oui, il faut 2 boucles, l'une après l'autre.
+  3. Écris les commentaires en français, schéma par schéma.
+  4. Traduis, puis lance les tests.
+  5. Les cas pièges : la liste vide ? personne ne correspond ?
+
+LiveDemo.java = l'exemple résolu au tableau par le formateur. N'y touche pas
+pendant la démo : regarde, puis tu pourras le refaire.
+
+--------------------------------------------------------------------------------
+PARTIE A — RECONNAÎTRE (5 min, sans ordinateur, dans REPONSES.txt)
+--------------------------------------------------------------------------------
+Pour chacun des 8 problèmes de REPONSES.txt, écris le ou les schémas
+nécessaires. Pas de code !
+
+--------------------------------------------------------------------------------
+PARTIE B — DÉCOMPOSER (10 min, dans REPONSES.txt puis Write.java)
+--------------------------------------------------------------------------------
+Ouvre Write.java. Pour C1, C2 et C3 :
+  1. dans REPONSES.txt : les schémas, dans l'ordre ;
+  2. dans la méthode : les étapes en commentaires, en français.
+→ MONTRE-LES au formateur avant de coder.
+
+--------------------------------------------------------------------------------
+PARTIE C — ÉCRIRE (15 min)
+--------------------------------------------------------------------------------
+Traduis tes commentaires en Java et lance WriteTest.
+
+  C1  averageBet           : pense au cas « aucune mise ».
+  C2  countAboveAverage    : peux-tu compter AVANT de connaître la moyenne ?
+  C3  richestActivePlayer  : 3 listes qui vont ensemble ; « parmi ceux qui
+                             ont joué » et « le plus riche ». Attention : le
+                             premier joueur n'a peut-être PAS joué.
+
+Objectif : 9 tests verts dans WriteTest.
+★ L'exercice C3 est à montrer au formateur : il te demandera d'expliquer
+  tes schémas.
+
+Commit à la fin, par exemple :
+  feat(bases): combine les schémas du bloc 6

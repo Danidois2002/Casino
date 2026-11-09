@@ -1,0 +1,84 @@
+================================================================================
+AT1 — Les bases — BLOC 4 : le MAXIMUM (et le minimum)
+================================================================================
+
+Objectif : reconnaître et écrire le schéma « maximum / minimum », celui qu'on
+utilise pour trouver le PLUS grand, le PLUS petit, le MEILLEUR, le PIRE.
+
+--------------------------------------------------------------------------------
+LE SCHÉMA
+--------------------------------------------------------------------------------
+  <type> best = liste.get(0);          1. on part du PREMIER élément
+  for (<type> element : liste) {
+      if (element > best) {            2. meilleur que mon champion ?
+          best = element;                 → il devient le champion
+      }
+  }
+  return best;                         3. après la boucle
+
+  Minimum : la même chose avec  <  au lieu de  > .
+
+Les 3 questions à se poser AVANT d'écrire :
+  1. Qu'est-ce que je compare ?     (le nombre ? la longueur du pseudo ?)
+  2. Je veux le plus grand (>) ou le plus petit (<) ?
+  3. Avec quoi je commence ?
+     → le PREMIER élément, PAS 0. (0 peut être plus grand que tous les
+       éléments, s'ils sont négatifs.)
+     → et si la liste peut être vide ? → on le traite AVANT : liste.get(0)
+       planterait.
+
+Où se cache-t-il ? « le plus », « le meilleur », « le pire », « le record »,
+« le gagnant », « l'écart ».
+
+LiveDemo.java = l'exemple résolu au tableau par le formateur. N'y touche pas
+pendant la démo : regarde, puis tu pourras le refaire.
+
+--------------------------------------------------------------------------------
+PARTIE A — PRÉDIRE (5 min, sans ordinateur)
+--------------------------------------------------------------------------------
+Ouvre Predict.java. NE LE LANCE PAS.
+  1. Écris dans REPONSES.txt ce qui sera affiché (1 à 4).
+  2. Remplis le tableau du bout de code 1 et réponds aux questions.
+  3. Ensuite seulement, lance Predict et compare.
+
+--------------------------------------------------------------------------------
+PARTIE B — COMPLÉTER (10 min)
+--------------------------------------------------------------------------------
+Ouvre Complete.java. Lance CompleteTest.
+
+  B1  highestBet     : remplace false par la bonne condition.
+  B2  lowestBalance  : un test est rouge. Relis la question 3 du schéma.
+  B3  longestPseudo  : on compare la LONGUEUR (pseudo.length()) mais on
+                       garde le PSEUDO. Voici les 7 lignes de la solution,
+                       dans le désordre :
+
+        for (String pseudo : pseudos) {
+        return longest;
+                longest = pseudo;
+        String longest = pseudos.get(0);
+            }
+            if (pseudo.length() > longest.length()) {
+        }
+
+Objectif : 6 tests verts dans CompleteTest.
+
+--------------------------------------------------------------------------------
+PARTIE C — ÉCRIRE (10 à 15 min)
+--------------------------------------------------------------------------------
+Ouvre Write.java. Pour CHAQUE méthode :
+  1. réponds aux 3 questions du schéma ;
+  2. écris les étapes en commentaires, en français, dans la méthode ;
+  3. traduis chaque commentaire en une ou deux lignes de Java ;
+  4. lance WriteTest.
+
+  C1  worstResult       : le minimum.
+  C2  highestBetOrZero  : la liste peut être vide : que faire AVANT ?
+  C3  gap               : le maximum ET le minimum dans la même boucle.
+  C4  bestPlayer        : 2 listes qui vont ensemble. Cherche la POSITION
+                          du meilleur score, puis rends le pseudo à cette
+                          position.
+
+Objectif : 8 tests verts dans WriteTest.
+
+Commit à la fin de chaque partie, par exemple :
+  feat(bases): complète les maximums de la partie B

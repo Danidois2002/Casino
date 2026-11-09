@@ -1,0 +1,28 @@
+================================================================================
+BLOC 5 — PARTIE A : mes prédictions (AVANT de lancer Predict)
+================================================================================
+
+Les résultats : [5, -10, 20, -3, 0]
+
+Ce que va afficher...
+  1) [5, 20]
+  2) 2
+  3) [Anna, Justin] / la liste de départ : [Ali, Bob, Anna, Justin]
+  4) [10, -20, 40, -6, 0]
+
+Dans le bout de code 1, pourquoi le 0 n'est-il pas gardé ?
+  La condition est result > 0 (strictement), et 0 n'est pas plus grand
+  que 0.
+
+Le bout de code 3 affiche aussi la liste de départ. A-t-elle changé ?
+Pourquoi ?
+  Non, elle n'a pas changé. On ajoute les pseudos dans une nouvelle liste
+  (kept3), on ne touche jamais à pseudos.
+
+Le bout de code 4 n'a pas de if. Que fait-il, alors ? Combien d'éléments
+dans le résultat ?
+  Il garde tous les éléments mais multipliés par 2. Il y a 5 éléments,
+  comme dans la liste de départ.
+
+Après avoir lancé Predict : où me suis-je trompé, et pourquoi ?
+  Je ne me suis pas trompé, tout était juste.

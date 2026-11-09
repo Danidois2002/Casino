@@ -1,0 +1,24 @@
+================================================================================
+BLOC 1 — PARTIE A : mes prédictions (AVANT de lancer Predict)
+================================================================================
+
+Ce que va afficher...
+  1) 40
+  2) 25
+  3) 5-10-25-
+  4) 60
+
+Bout de code 1 — valeur de total à chaque tour :
+
+  tour         chip     total après ce tour
+  avant          -        0
+  1            5          5
+  2            10         15
+  3            25         40
+
+Après avoir lancé Predict : où me suis-je trompé, et pourquoi ?
+  Je ne me suis pas trompé, tout était juste.
+
+Le bout de code 2 n'est pas un accumulateur. Qu'est-ce qui lui manque ?
+  Il n'utilise pas l'ancienne valeur (last = chip au lieu de
+  last = last + chip), donc il garde juste le dernier jeton.

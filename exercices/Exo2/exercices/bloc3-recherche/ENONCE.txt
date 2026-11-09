@@ -1,0 +1,84 @@
+================================================================================
+AT1 — Les bases — BLOC 3 : la RECHERCHE
+================================================================================
+
+Objectif : reconnaître et écrire le schéma « recherche », celui qu'on
+utilise pour TROUVER un élément (ou savoir s'il existe) dans une liste.
+
+--------------------------------------------------------------------------------
+LE SCHÉMA
+--------------------------------------------------------------------------------
+  for (<type> element : liste) {
+      if (<condition>) {
+          return element;              1. trouvé → on sort tout de suite
+      }
+  }
+  return <pas trouvé>;                 2. APRÈS la boucle : null, -1, false...
+
+  Version oui/non (« est-ce qu'il y a... ? ») :
+      return true;   dans le if         return false;   après la boucle
+
+Les 3 questions à se poser AVANT d'écrire :
+  1. Qu'est-ce que je cherche ?              (un pseudo ? une position ?)
+  2. À quoi je le reconnais ?                → la condition du if.
+  3. Qu'est-ce que je rends si je ne trouve PAS ?
+     → ça s'écrit APRÈS la boucle. Jamais dans un else à l'intérieur !
+       (un « pas trouvé » ne se sait qu'après avoir TOUT regardé)
+
+Où se cache-t-il ? « trouver », « le premier qui... », « est-ce qu'il y a »,
+« contient-il », « la position de ». Et aussi « est-ce que TOUS... ? » :
+on cherche UN élément qui casse la règle.
+
+LiveDemo.java = l'exemple résolu au tableau par le formateur. N'y touche pas
+pendant la démo : regarde, puis tu pourras le refaire.
+
+--------------------------------------------------------------------------------
+PARTIE A — PRÉDIRE (5 min, sans ordinateur)
+--------------------------------------------------------------------------------
+Ouvre Predict.java. NE LE LANCE PAS. Commence par lire le main (en bas),
+puis remonte lire chaque méthode appelée.
+  1. Écris dans REPONSES.txt ce qui sera affiché (1 à 4).
+  2. Réponds aux questions de REPONSES.txt.
+  3. Ensuite seulement, lance Predict et compare.
+
+--------------------------------------------------------------------------------
+PARTIE B — COMPLÉTER (10 min)
+--------------------------------------------------------------------------------
+Ouvre Complete.java. Lance CompleteTest.
+
+  B1  findFirstBigBet  : il manque une ligne dans le if.
+  B2  containsPseudo   : un test est rouge. Compare avec le bout de code 3
+                         de la partie A.
+  B3  indexOfCard      : on veut la POSITION, donc une boucle avec indice
+                         (rappel : cards.get(i)). Voici les 6 lignes de la
+                         solution, dans le désordre :
+
+        return -1;
+            }
+        for (int i = 0; i < cards.size(); i++) {
+                return i;
+        }
+            if (cards.get(i).equals(wanted)) {
+
+Objectif : 6 tests verts dans CompleteTest.
+
+--------------------------------------------------------------------------------
+PARTIE C — ÉCRIRE (10 à 15 min)
+--------------------------------------------------------------------------------
+Ouvre Write.java. Pour CHAQUE méthode :
+  1. réponds aux 3 questions du schéma ;
+  2. écris les étapes en commentaires, en français, dans la méthode ;
+  3. traduis chaque commentaire en une ou deux lignes de Java ;
+  4. lance WriteTest.
+
+  C1  findFirstLoss          : « pas trouvé » = 0.
+  C2  containsIgnoringCase   : version oui/non, avec equalsIgnoreCase.
+  C3  findPseudoStartingWith : « pas trouvé » = null.
+  C4  noLoss ★               : « est-ce que TOUS... ? ». Réfléchis : qu'est-ce
+                               que je cherche vraiment ? Qu'est-ce que je
+                               rends si je le trouve ? Et sinon ?
+
+Objectif : 9 tests verts dans WriteTest.
+
+Commit à la fin de chaque partie, par exemple :
+  feat(bases): complète les recherches de la partie B

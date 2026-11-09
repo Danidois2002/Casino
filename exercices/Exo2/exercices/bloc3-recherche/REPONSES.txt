@@ -1,0 +1,26 @@
+================================================================================
+BLOC 3 — PARTIE A : mes prédictions (AVANT de lancer Predict)
+================================================================================
+
+La liste : ["Ali", "Bob", "Anna", "Bea"]
+
+Ce que va afficher...
+  1) Ali
+  2) Bea
+  3) false
+  4) null
+
+Les codes 1 et 2 cherchent tous les deux. Pourquoi l'un rend le PREMIER
+trouvé et l'autre le DERNIER ?
+  Le code 1 fait return dès qu'il trouve, donc il s'arrête au premier.
+  Le code 2 continue la boucle et remplace found à chaque fois, donc il
+  garde le dernier.
+
+Le code 3 a l'air juste, mais il se trompe. Combien d'éléments de la liste
+regarde-t-il vraiment ? Comment le corriger ?
+  Il regarde seulement le premier (Ali) : le else fait return false tout
+  de suite. Il faut enlever le else et mettre return false seulement
+  après la boucle.
+
+Après avoir lancé Predict : où me suis-je trompé, et pourquoi ?
+  Je ne me suis pas trompé, tout était juste.

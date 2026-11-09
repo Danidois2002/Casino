@@ -1,0 +1,87 @@
+================================================================================
+AT1 — Les bases — BLOC 5 : le FILTRE
+================================================================================
+
+Objectif : reconnaître et écrire le schéma « filtre », celui qu'on utilise
+pour obtenir une NOUVELLE liste avec seulement certains éléments.
+
+--------------------------------------------------------------------------------
+LE SCHÉMA
+--------------------------------------------------------------------------------
+  List<type> kept = new ArrayList<>();   1. avant : une liste vide, NEUVE
+  for (<type> element : liste) {
+      if (<condition>) {                 2. il passe le filtre ?
+          kept.add(element);                → je le range dans la nouvelle
+      }
+  }
+  return kept;                           3. après : la NOUVELLE liste
+
+  Variante « transformer » : pas de if, on ajoute l'élément modifié
+  (kept.add(element * 2)).
+
+Les 3 questions à se poser AVANT d'écrire :
+  1. Qu'est-ce que je garde ?          → le type de la nouvelle liste.
+  2. À quoi je reconnais ceux que je garde ?   → la condition du if.
+  3. Je garde l'élément tel quel, ou transformé ?
+
+Règle : on ne touche JAMAIS à la liste de départ. On en fabrique une autre.
+
+C'est un accumulateur... dont le résultat est une liste !
+  accumulateur : total = total + element      filtre : kept.add(element)
+  compteur     : count++ dans un if           filtre : kept.add dans un if
+
+Où se cache-t-il ? « seulement les », « ceux qui », « la liste des »,
+« tous les ... qui ».
+
+LiveDemo.java = l'exemple résolu au tableau par le formateur. N'y touche pas
+pendant la démo : regarde, puis tu pourras le refaire.
+
+--------------------------------------------------------------------------------
+PARTIE A — PRÉDIRE (5 min, sans ordinateur)
+--------------------------------------------------------------------------------
+Ouvre Predict.java. NE LE LANCE PAS.
+  1. Écris dans REPONSES.txt ce qui sera affiché (1 à 4). Une liste
+     s'affiche entre crochets : [5, 20]
+  2. Réponds aux questions de REPONSES.txt.
+  3. Ensuite seulement, lance Predict et compare.
+
+--------------------------------------------------------------------------------
+PARTIE B — COMPLÉTER (10 min)
+--------------------------------------------------------------------------------
+Ouvre Complete.java. Lance CompleteTest.
+
+  B1  chipsAtLeast  : il manque une ligne dans le if.
+  B2  losses        : un test est rouge. Regarde ce que la méthode rend.
+  B3  redCards      : une carte rouge FINIT par "Coeur" ou "Carreau"
+                      (card.endsWith(...)). Voici les 7 lignes de la
+                      solution, dans le désordre :
+
+            }
+        List<String> kept = new ArrayList<>();
+                kept.add(card);
+        return kept;
+            if (card.endsWith("Coeur") || card.endsWith("Carreau")) {
+        for (String card : cards) {
+        }
+
+Objectif : 6 tests verts dans CompleteTest.
+
+--------------------------------------------------------------------------------
+PARTIE C — ÉCRIRE (10 à 15 min)
+--------------------------------------------------------------------------------
+Ouvre Write.java. Pour CHAQUE méthode :
+  1. réponds aux 3 questions du schéma ;
+  2. écris les étapes en commentaires, en français, dans la méthode ;
+  3. traduis chaque commentaire en une ou deux lignes de Java ;
+  4. lance WriteTest.
+
+  C1  pseudosStartingWith : un filtre classique.
+  C2  doubled             : la variante « transformer ». Un test vérifie
+                            que la liste de départ n'a PAS changé.
+  C3  solventPlayers      : 2 listes qui vont ensemble. On teste le SOLDE,
+                            mais on garde le PSEUDO : boucle avec indice.
+
+Objectif : 6 tests verts dans WriteTest.
+
+Commit à la fin de chaque partie, par exemple :
+  feat(bases): complète les filtres de la partie B

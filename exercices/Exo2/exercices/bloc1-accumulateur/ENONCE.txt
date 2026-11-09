@@ -1,0 +1,77 @@
+================================================================================
+AT1 — Les bases — BLOC 1 : l'ACCUMULATEUR
+================================================================================
+
+Objectif : reconnaître et écrire le schéma « accumulateur », celui qu'on
+utilise dès qu'on veut UN résultat construit à partir de TOUTE une liste
+(un total, un texte, un produit...).
+
+--------------------------------------------------------------------------------
+LE SCHÉMA
+--------------------------------------------------------------------------------
+  <type> resultat = <valeur de départ>;      1. avant la boucle
+  for (<type> element : liste) {
+      resultat = resultat <opération> element;  2. dans la boucle
+  }
+  return resultat;                            3. après la boucle
+
+Les 3 questions à se poser AVANT d'écrire :
+  1. Qu'est-ce que je construis ?          (un int ? un String ?)
+  2. Avec quoi je commence ?                (0 ? 1 ? "" ? une autre valeur ?)
+     → la bonne valeur de départ = le résultat si la liste est VIDE.
+  3. Que fais-je avec CHAQUE élément ?      (+ ? * ? ajouter du texte ?)
+
+Où se cache-t-il ? Un total, une somme, un solde, un texte construit
+morceau par morceau, « tous les ... collés ensemble ».
+
+LiveDemo.java = l'exemple résolu au tableau par le formateur. N'y touche pas
+pendant la démo : regarde, puis tu pourras le refaire.
+
+--------------------------------------------------------------------------------
+PARTIE A — PRÉDIRE (5 min, sans ordinateur)
+--------------------------------------------------------------------------------
+Ouvre Predict.java. NE LE LANCE PAS.
+  1. Pour chaque bout de code (1 à 4), écris dans REPONSES.txt ce qui sera
+     affiché.
+  2. Pour le bout de code 1, remplis le tableau de REPONSES.txt : la valeur
+     de total après chaque tour de boucle.
+  3. Ensuite seulement, lance Predict et compare. Si tu t'es trompé,
+     explique pourquoi dans REPONSES.txt.
+
+--------------------------------------------------------------------------------
+PARTIE B — COMPLÉTER (10 min)
+--------------------------------------------------------------------------------
+Ouvre Complete.java. Lance CompleteTest : tout est rouge.
+
+  B1  totalChips       : une seule ligne manque.
+  B2  totalMultiplier  : le code a l'air juste, mais le test est rouge.
+                         Trouve pourquoi (relis la question 2 du schéma).
+  B3  cardsText        : voici les 5 lignes de la solution, dans le
+                         désordre. Remets-les dans l'ordre :
+
+        return text;
+        }
+        String text = "";
+            text = text + "[" + card + "]";
+        for (String card : cards) {
+
+Objectif : 6 tests verts dans CompleteTest.
+
+--------------------------------------------------------------------------------
+PARTIE C — ÉCRIRE (10 à 15 min)
+--------------------------------------------------------------------------------
+Ouvre Write.java. Pour CHAQUE méthode :
+  1. réponds aux 3 questions du schéma ;
+  2. écris les étapes en commentaires, en français, dans la méthode ;
+  3. traduis chaque commentaire en une ou deux lignes de Java ;
+  4. lance WriteTest.
+
+  C1  balanceAfter  : attention à la valeur de départ.
+  C2  totalLosses   : on n'ajoute pas TOUS les éléments. Il faut un if.
+  C3  initials      : on construit un String, lettre par lettre.
+  C4  historyText   : un if pour choisir d'ajouter le "+" ou non.
+
+Objectif : 8 tests verts dans WriteTest.
+
+Commit à la fin de chaque partie, par exemple :
+  feat(bases): complète les accumulateurs de la partie B
