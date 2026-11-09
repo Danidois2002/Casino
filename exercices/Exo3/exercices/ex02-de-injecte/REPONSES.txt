@@ -1,0 +1,18 @@
+EXERCICE 2 — MES RÉPONSES
+=========================
+
+1. Tâche A : combien de temps pour écrire le test « le dé fait 4 » ?
+   (exercice 1 : ...)
+
+2. Lance tes tests 5 fois : toujours la même couleur ? Pourquoi ?
+
+3. Le jeu (EvenOddGame) a-t-il changé entre le test et le vrai programme ?
+   Qu'est-ce qui change ?
+
+4. Invente un autre dé qui pourrait implémenter Die (un dé à 20 faces,
+   un dé pipé…) : faudrait-il modifier EvenOddGame pour l'utiliser ?
+
+5. BONUS (raccourci Java) : une interface avec UNE seule méthode peut
+   s'écrire en une ligne, sans créer de classe :
+       Die four = () -> 4;
+   Essaie-le dans un test. Qu'en penses-tu ?

@@ -1,0 +1,16 @@
+EXERCICE 3 — MES RÉPONSES
+=========================
+
+TÂCHE A (le snack) : endroits créés ou modifiés
+  -
+  Nombre : ...
+
+QUESTIONS
+1. Ajoute un String au panier d'un test : List.of(Chip.RED, "banane").
+   Java accepte-t-il ? Que vaut le total ?
+
+2. Si demain la caisse vend aussi des goodies, des vestiaires, des
+   parkings… combien de « if instanceof » dans total() ? dans receipt() ?
+
+3. Qu'ont en commun, VRAIMENT, tous les articles du point de vue de la
+   caisse ?

@@ -1,0 +1,44 @@
+================================================================================
+AT1 — Séance 4 — EXERCICE 4 : la même caisse, avec une INTERFACE
+================================================================================
+
+Objectif : refaire les MÊMES tâches qu'à l'exercice 3, quand tous les
+articles partagent une interface.
+
+--------------------------------------------------------------------------------
+MÉMO : interface ou classe abstraite ?
+--------------------------------------------------------------------------------
+Payable.java :
+    public interface Payable {
+        String getDescription();
+        int getPrice();
+    }
+Chip, Drink et Ticket « implements Payable » : chacun écrit SA version de
+getDescription() et getPrice(). La caisse travaille avec une
+List<Payable> et n'a plus besoin d'instanceof.
+
+  Classe abstraite (séance 2)            Interface (aujourd'hui)
+  « est une sorte de… »                  « sait faire… »
+  partage du CODE (champs, méthodes)     partage une PROMESSE (pas de champs)
+  une classe n'a qu'UN parent            une classe peut implémenter
+                                         PLUSIEURS interfaces
+  un enum ne peut pas en hériter         un enum peut l'implémenter
+
+Ici, un jeton, une boisson et un ticket n'ont rien en commun… sauf qu'on
+peut les payer : c'est une interface.
+
+Lance les tests : 2 verts, 1 rouge (TÂCHE B). SnackTest est en commentaire.
+
+--------------------------------------------------------------------------------
+TÂCHE B : le ticket de caisse
+--------------------------------------------------------------------------------
+Écris Cashier.receipt(). Rends le test « TÂCHE B » vert.
+
+--------------------------------------------------------------------------------
+TÂCHE A : le snack
+--------------------------------------------------------------------------------
+Crée Snack (un nom et un prix). Décommente SnackTest.java et rends-le vert.
+
+--------------------------------------------------------------------------------
+BILAN : réponds dans REPONSES.txt
+--------------------------------------------------------------------------------

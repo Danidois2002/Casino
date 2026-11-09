@@ -1,0 +1,67 @@
+================================================================================
+AT1 — Séance 4 — EXERCICE 5 : « Plus grand ? »… avec un dé
+================================================================================
+                    ★ EXERCICE À MONTRER AU FORMATEUR ★
+
+Objectif : coder un petit jeu entièrement en TDD, grâce à un dé injecté
+dont TU choisis les valeurs dans les tests.
+
+Les règles (voir HigherDieGame.java) :
+  1. start() : on lance le dé, le joueur voit la valeur (ex. 3) ;
+  2. le joueur parie : le prochain lancer sera plus petit, égal ou plus
+     grand (enum Guess : LOWER, EQUAL, HIGHER) ;
+  3. guess(...) : on relance le dé et on renvoie le gain :
+       bon pari « plus petit » ou « plus grand » : 5 €
+       bon pari « égal » :                         50 €
+       mauvais pari :                               0 €
+  getLastRoll() : la valeur du dernier lancer.
+
+Main.java est complet : il fonctionnera dès que HigherDieGame sera codé.
+
+--------------------------------------------------------------------------------
+ÉTAPE 1 : le dé de test, SequenceDie
+--------------------------------------------------------------------------------
+Dans src/test/java/be/ifapme/dice, crée SequenceDie qui implémente Die :
+  new SequenceDie(3, 5) : le 1er roll() renvoie 3, le 2e renvoie 5.
+  Coup de pouce : un constructeur « public SequenceDie(int... values) »
+  reçoit autant de nombres qu'on veut, dans un tableau int[] values.
+  Garde un indice du prochain nombre à renvoyer.
+
+--------------------------------------------------------------------------------
+ÉTAPE 2 : les tests D'ABORD (au moins 6)
+--------------------------------------------------------------------------------
+Dans HigherDieGameTest, choisis tes cas. Il faut au minimum :
+  - start() renvoie la première valeur du dé ;
+  - un bon pari « plus grand » rapporte 5 € ;
+  - un bon pari « plus petit » rapporte 5 € ;
+  - un bon pari « égal » rapporte 50 € ;
+  - un mauvais pari rapporte 0 € ;
+  - getLastRoll() renvoie la valeur du 2e lancer.
+Lance-les : ROUGES (le jeu n'est pas codé). C'est normal.
+Penses-y : « je parie plus grand et c'est égal », ça rapporte combien ?
+
+--------------------------------------------------------------------------------
+ÉTAPE 3 : le code
+--------------------------------------------------------------------------------
+Code HigherDieGame jusqu'à ce que tous tes tests soient VERTS.
+Puis lance Main et joue une partie avec le vrai dé.
+
+--------------------------------------------------------------------------------
+À MONTRER AU FORMATEUR
+--------------------------------------------------------------------------------
+  ✔ SequenceDie ;
+  ✔ tes tests (au moins 6), tous verts ;
+  ✔ une partie dans Main ;
+  ✔ sois prêt à expliquer : pourquoi HigherDieGame reçoit-il son dé dans
+    son constructeur ? Que se passerait-il s'il faisait new RandomDie()
+    lui-même ?
+
+--------------------------------------------------------------------------------
+Et ton projet casino ? (partie 4 : « Plus grand ? », pour le 16/11)
+--------------------------------------------------------------------------------
+Le vrai « Plus grand ? » se joue avec des CARTES au lieu d'un dé, et les
+gains vont sur le solde du joueur. Mais la question est la même :
+comment tester « la carte suivante est plus grande → +5 € » si le paquet
+est mélangé au hasard ? Ce que ton jeu tire au hasard, il doit le
+RECEVOIR, pour qu'un test puisse lui donner un paquet « truqué » dont tu
+connais l'ordre des cartes.

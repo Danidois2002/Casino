@@ -1,0 +1,34 @@
+================================================================================
+AT1 — Séance 4 — EXERCICE 3 : la caisse… sans point commun
+================================================================================
+
+Objectif : sentir le problème quand des classes très différentes doivent
+être traitées pareil, sans rien avoir en commun.
+
+À la caisse du casino, un panier peut contenir :
+  Chip    (un enum)  : Chip.RED       → getLabel(), getValue()
+  Drink   (classe)   : un Coca à 3 €  → getName(),  getPrice()
+  Ticket  (classe)   : une soirée     → getEvent(), getCost()
+Pour Java, ces 3 types n'ont rien en commun : le panier est une
+List<Object>, et Cashier.total() reconnaît chaque article avec instanceof
+(comme à l'exercice 3 de la séance 2).
+
+Lance les tests : 2 verts, 1 rouge (TÂCHE B). SnackTest est en commentaire
+(TÂCHE A).
+
+--------------------------------------------------------------------------------
+TÂCHE B (commence par celle-ci) : le ticket de caisse
+--------------------------------------------------------------------------------
+Écris Cashier.receipt() : une ligne par article « description : prix € »,
+puis « TOTAL : … € ». Un jeton s'écrit « Jeton » + son libellé.
+Rends le test « TÂCHE B » vert.
+
+--------------------------------------------------------------------------------
+TÂCHE A : un nouvel article, le snack
+--------------------------------------------------------------------------------
+Crée la classe Snack (un nom et un prix), et fais-la accepter par la caisse
+(total ET ticket). Décommente SnackTest.java et rends-le vert.
+
+--------------------------------------------------------------------------------
+BILAN : réponds dans REPONSES.txt
+--------------------------------------------------------------------------------

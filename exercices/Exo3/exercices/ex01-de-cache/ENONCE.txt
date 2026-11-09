@@ -1,0 +1,31 @@
+================================================================================
+AT1 — Séance 4 — EXERCICE 1 : un jeu de dé… impossible à tester
+================================================================================
+
+Objectif : sentir le problème d'un objet qui crée lui-même ce dont il a
+besoin (ici : son dé).
+
+Le jeu « Pair ou impair ? » : le joueur parie PAIR ou IMPAIR, on lance un
+dé. Bon pari : +2 €. Mauvais pari : 0 €.
+Dans EvenOddGame, le dé est créé À L'INTÉRIEUR du jeu : new Random().
+
+Lance Main (▶) plusieurs fois, puis les tests : 2 verts. Ils vérifient
+seulement des généralités (« entre 1 et 6 », « 0 ou 2 € »).
+
+--------------------------------------------------------------------------------
+TÂCHE A : tester la vraie règle
+--------------------------------------------------------------------------------
+Écris dans EvenOddGameTest le test :
+    « le dé fait 4, je parie PAIR → je gagne 2 € »
+Essaie vraiment, 10 minutes maximum. Puis écris un test pour
+    « le dé fait 3, je parie PAIR → je gagne 0 € ».
+
+--------------------------------------------------------------------------------
+TÂCHE B : une nouvelle règle
+--------------------------------------------------------------------------------
+Un 6 rapporte 4 € au lieu de 2 € (si on a parié PAIR, évidemment).
+Code la règle dans EvenOddGame, puis essaie de la tester.
+
+--------------------------------------------------------------------------------
+BILAN : réponds dans REPONSES.txt
+--------------------------------------------------------------------------------

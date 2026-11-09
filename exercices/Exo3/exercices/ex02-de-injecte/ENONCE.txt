@@ -1,0 +1,49 @@
+================================================================================
+AT1 — Séance 4 — EXERCICE 2 : le même jeu, avec un dé INJECTÉ
+================================================================================
+
+Objectif : refaire les MÊMES tâches qu'à l'exercice 1, quand le jeu reçoit
+son dé de l'extérieur.
+
+--------------------------------------------------------------------------------
+MÉMO : interface et injection
+--------------------------------------------------------------------------------
+Die.java est une INTERFACE :
+    public interface Die {
+        int roll();
+    }
+- C'est un contrat : « tout ce qui est un Die sait faire roll() ». Pas de
+  code dedans, juste la promesse.
+- RandomDie « implements Die » : il tient la promesse avec un vrai hasard.
+- N'importe quelle autre classe peut tenir la même promesse autrement.
+
+EvenOddGame reçoit son dé dans son constructeur : c'est l'INJECTION.
+    new EvenOddGame(new RandomDie())   dans Main : le vrai jeu
+    new EvenOddGame(new FixedDie(4))   dans un test : un dé qui fait 4,
+                                       toujours (à toi de le créer !)
+Le jeu ne sait pas lequel il a reçu, et ne veut pas le savoir : il connaît
+seulement « un Die ».
+
+--------------------------------------------------------------------------------
+TÂCHE A : tester la vraie règle
+--------------------------------------------------------------------------------
+1. Dans src/test/java/be/ifapme/dice, crée la classe FixedDie qui
+   implémente Die : elle reçoit une valeur dans son constructeur, et
+   roll() renvoie toujours cette valeur.
+   (Elle est dans src/test : c'est un outil pour les tests, pas pour le jeu.)
+2. Dans EvenOddGameTest, écris les tests :
+     « le dé fait 4, je parie PAIR → +2 € »
+     « le dé fait 3, je parie PAIR → 0 € »
+     « le dé fait 3, je parie IMPAIR → +2 € »
+
+--------------------------------------------------------------------------------
+TÂCHE B : la règle du 6, en TDD
+--------------------------------------------------------------------------------
+Un 6 rapporte 4 € au lieu de 2 € (si on a parié PAIR).
+  1. Écris le test d'abord → ROUGE.
+  2. Code la règle dans EvenOddGame → VERT.
+  3. Tous les tests restent verts ?
+
+--------------------------------------------------------------------------------
+BILAN : réponds dans REPONSES.txt
+--------------------------------------------------------------------------------

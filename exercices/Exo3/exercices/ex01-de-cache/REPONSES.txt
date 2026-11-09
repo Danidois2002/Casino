@@ -1,0 +1,13 @@
+EXERCICE 1 — MES RÉPONSES
+=========================
+
+1. Tâche A : as-tu réussi à écrire le test « le dé fait 4 → +2 € » ?
+   Qu'est-ce qui t'en empêche ?
+
+2. Si tu as trouvé une astuce (relancer jusqu'à obtenir un 4…), ton test
+   est-il fiable ? Rapide ? Lisible ?
+
+3. Tâche B : comment es-tu sûr que ta règle du 6 fonctionne ?
+
+4. Lance 5 fois de suite un test qui dépend du hasard : est-il toujours
+   de la même couleur ? Pourquoi est-ce grave pour un test ?

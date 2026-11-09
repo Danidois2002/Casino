@@ -1,0 +1,18 @@
+EXERCICE 4 — MES RÉPONSES
+=========================
+
+TÂCHE A (le snack) : endroits créés ou modifiés
+  -
+  Nombre : ...   (exercice 3 : ...)
+
+QUESTIONS
+1. Ajoute un String au panier : List.of(Chip.RED, "banane"). Que dit Java ?
+   Compare avec l'exercice 3.
+
+2. Dans Snack, mets getPrice() en commentaire. Que dit Java ?
+
+3. Pourquoi Payable ne pourrait-il PAS être une classe abstraite ici ?
+   (Indice : regarde Chip.)
+
+4. Dans ton projet casino, que pourrait-on rendre « injectable » pour le
+   tester, comme le dé de l'exercice 2 ?
