@@ -12,6 +12,8 @@ package be.ifapme.dice;
 public class HigherDieGame {
 
     private final Die die;
+    private int firstRoll;
+    private int lastRoll;
 
     public HigherDieGame(Die die) {
         this.die = die;
@@ -19,19 +21,28 @@ public class HigherDieGame {
 
     /** Rolls the first die and returns its value. */
     public int start() {
-        // TODO
-        throw new UnsupportedOperationException("À implémenter : start");
+        firstRoll = die.roll();
+        lastRoll = firstRoll;
+        return firstRoll;
     }
 
     /** Rolls the second die and returns the gain in euros. */
     public int guess(Guess guess) {
-        // TODO
-        throw new UnsupportedOperationException("À implémenter : guess");
+        lastRoll = die.roll();
+        if (guess == Guess.EQUAL && lastRoll == firstRoll) {
+            return 50;
+        }
+        if (guess == Guess.HIGHER && lastRoll > firstRoll) {
+            return 5;
+        }
+        if (guess == Guess.LOWER && lastRoll < firstRoll) {
+            return 5;
+        }
+        return 0;
     }
 
     /** The value of the last roll (the second die after guess()). */
     public int getLastRoll() {
-        // TODO
-        throw new UnsupportedOperationException("À implémenter : getLastRoll");
+        return lastRoll;
     }
 }

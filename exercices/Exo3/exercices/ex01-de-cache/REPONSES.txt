@@ -4,10 +4,26 @@ EXERCICE 1 — MES RÉPONSES
 1. Tâche A : as-tu réussi à écrire le test « le dé fait 4 → +2 € » ?
    Qu'est-ce qui t'en empêche ?
 
+   Pas directement. Le dé est créé à l'intérieur du jeu (new Random()),
+   donc depuis le test, je ne peux pas choisir la valeur du dé.
+
 2. Si tu as trouvé une astuce (relancer jusqu'à obtenir un 4…), ton test
    est-il fiable ? Rapide ? Lisible ?
 
+   Le test avec une boucle « relancer jusqu'à avoir un 4 » marche, mais il
+   n'est pas fiable (si le 4 n'arrive jamais, la boucle est infinie), pas
+   rapide (nombre de lancers imprévisible) et pas lisible (on teste une
+   boucle de hasard au lieu de la règle).
+
 3. Tâche B : comment es-tu sûr que ta règle du 6 fonctionne ?
+
+   Je ne peux pas en être vraiment sûr : le 6 n'arrive qu'une fois sur 6.
+   Je dois relancer à la main ou bricoler une boucle, je ne contrôle pas
+   le résultat.
 
 4. Lance 5 fois de suite un test qui dépend du hasard : est-il toujours
    de la même couleur ? Pourquoi est-ce grave pour un test ?
+
+   Non, il peut être vert puis rouge sans qu'on change le code. C'est grave,
+   car on ne peut plus faire confiance aux tests : un rouge ne prouve pas
+   un bug et un vert ne prouve pas que le code est correct.

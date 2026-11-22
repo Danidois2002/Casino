@@ -21,6 +21,9 @@ public class EvenOddGame {
     public int play(Parity guess) {
         lastRoll = die.roll();
         boolean isEven = lastRoll % 2 == 0;
+        if (guess == Parity.EVEN && lastRoll == 6) {
+            return 4;
+        }
         if (guess == Parity.EVEN && isEven) {
             return 2;
         }

@@ -22,7 +22,11 @@ public class Cashier {
      *   "Jeton rouge : 5 €\nCoca : 3 €\nSoirée poker : 15 €\nTOTAL : 23 €\n"
      */
     public String receipt(List<Payable> basket) {
-        // TODO task B
-        throw new UnsupportedOperationException("À implémenter : receipt");
+        String receipt = "";
+        for (Payable item : basket) {
+            receipt = receipt + item.getDescription() + " : " + item.getPrice() + " €\n";
+        }
+        receipt = receipt + "TOTAL : " + total(basket) + " €\n";
+        return receipt;
     }
 }

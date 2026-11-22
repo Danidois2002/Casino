@@ -5,6 +5,7 @@ import java.util.Random;
 /**
  * "Pair ou impair ?": the player bets, the die is rolled.
  * Right guess: +2 €. Wrong guess: 0 €.
+ * A 6 on EVEN: +4 €.
  *
  * The die is created INSIDE the game (new Random()): nobody outside can
  * choose what it shows.
@@ -18,6 +19,9 @@ public class EvenOddGame {
     public int play(Parity guess) {
         lastRoll = random.nextInt(6) + 1; // 1 to 6
         boolean isEven = lastRoll % 2 == 0;
+        if (guess == Parity.EVEN && lastRoll == 6) {
+            return 4;
+        }
         if (guess == Parity.EVEN && isEven) {
             return 2;
         }

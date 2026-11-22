@@ -3,6 +3,7 @@ package be.ifapme.dice;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class EvenOddGameTest {
@@ -28,5 +29,36 @@ class EvenOddGameTest {
         }
     }
 
-    // TÂCHE A : écris ici le test « le dé fait 4, je parie PAIR → je gagne 2 € ».
+    @Test
+    @DisplayName("TÂCHE A : le dé fait 4, je parie PAIR → je gagne 2 €")
+    void roll4BetEvenWins2() {
+        EvenOddGame game = new EvenOddGame();
+        int gain = game.play(Parity.EVEN);
+        while (game.getLastRoll() != 4) {
+            gain = game.play(Parity.EVEN);
+        }
+        assertEquals(2, gain);
+    }
+
+    @Test
+    @DisplayName("TÂCHE A : le dé fait 3, je parie PAIR → je gagne 0 €")
+    void roll3BetEvenWins0() {
+        EvenOddGame game = new EvenOddGame();
+        int gain = game.play(Parity.EVEN);
+        while (game.getLastRoll() != 3) {
+            gain = game.play(Parity.EVEN);
+        }
+        assertEquals(0, gain);
+    }
+
+    @Test
+    @DisplayName("TÂCHE B : le dé fait 6, je parie PAIR → je gagne 4 €")
+    void roll6BetEvenWins4() {
+        EvenOddGame game = new EvenOddGame();
+        int gain = game.play(Parity.EVEN);
+        while (game.getLastRoll() != 6) {
+            gain = game.play(Parity.EVEN);
+        }
+        assertEquals(4, gain);
+    }
 }
