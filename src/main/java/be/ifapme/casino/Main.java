@@ -3,8 +3,8 @@ import java.util.Scanner;
 
 public class Main {
 
-    // crée un lecteur qui lit ce que le user tape dans la console
-    private static Scanner scanner = new Scanner(System.in);
+    // crée un lecteur qui lit ce que l'utilisateur tape dans la console
+    private static final Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
         menuAccueil();
@@ -86,7 +86,7 @@ public class Main {
         }
     }
 
-    // méthode pour lire le choix du user
+    // méthode pour lire le choix de l'utilisateur
     private static int lireChoix() {
         String saisie = scanner.nextLine();
 
