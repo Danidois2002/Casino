@@ -10,7 +10,7 @@ public class Main {
 
         Menu menuJoueur = new Menu("MENU DU JOUEUR", scanner);
         menuJoueur.ajouter(new BientotDisponible(1, "Gagner de l'argent", scanner));
-        menuJoueur.ajouter(new BientotDisponible(2, "Jouer au Blackjack", scanner));
+        menuJoueur.ajouter(new JouerBlackjack(2, scanner));
         menuJoueur.ajouter(new BientotDisponible(3, "Voir mon argent", scanner));
         menuJoueur.ajouter(new SeDeconnecter(4));
 
