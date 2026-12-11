@@ -1,26 +1,30 @@
 package be.ifapme.casino.menu;
 
 import be.ifapme.casino.blackjack.Blackjack;
+import be.ifapme.casino.comptes.Casino;
+import be.ifapme.casino.comptes.Compte;
 
 import java.util.Scanner;
 
 public class JouerBlackjack extends EntreeMenu {
+    private final Casino casino;
     private final Scanner scanner;
-    private int solde = 100;
 
-    public JouerBlackjack(int numero, Scanner scanner) {
+    public JouerBlackjack(int numero, Casino casino, Scanner scanner) {
         super(numero, "Jouer au Blackjack");
+        this.casino = casino;
         this.scanner = scanner;
     }
 
     @Override
     public boolean executer() {
-        if (solde == 0) {
+        Compte compte = casino.getCompteConnecte();
+        if (compte.getSolde() == 0) {
             System.out.println("Vous n'avez plus d'argent, gagnez-en d'abord avec « Plus grand ? ».");
             return true;
         }
 
-        int mise = demanderMise();
+        int mise = demanderMise(compte.getSolde());
         Blackjack partie = new Blackjack();
         System.out.println("Carte visible du croupier : " + partie.getCroupier().premiereCarte());
 
@@ -45,7 +49,7 @@ public class JouerBlackjack extends EntreeMenu {
         System.out.println("Main du croupier : " + partie.getCroupier());
 
         int gain = partie.gain(mise);
-        solde += gain;
+        compte.enregistrer("Blackjack", gain);
         if (gain > 0) {
             System.out.println("Gagné ! +" + gain + " €");
         } else if (gain < 0) {
@@ -53,11 +57,11 @@ public class JouerBlackjack extends EntreeMenu {
         } else {
             System.out.println("Égalité.");
         }
-        System.out.println("Votre solde : " + solde + " €");
+        System.out.println("Votre solde : " + compte.getSolde() + " €");
         return true;
     }
 
-    private int demanderMise() {
+    private int demanderMise(int solde) {
         while (true) {
             System.out.print("Votre mise (1 à " + solde + " €) : ");
             int mise = Menu.convertirChoix(scanner.nextLine());
